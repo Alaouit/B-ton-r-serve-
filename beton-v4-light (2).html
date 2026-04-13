@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Beton Reserve</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:Arial,sans-serif;background:#0F1B2D;color:#E0E6F0;}
+
+/* LOGIN */
+#login{
+  min-height:100vh;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,#0a1628 0%,#0d2540 50%,#0a1f10 100%);
+  position:relative;
+}
+.box{
+  background:#0F3460;
+  border:1px solid rgba(255,255,255,0.15);
+  border-radius:16px;padding:28px;width:320px;max-width:92vw;
+}
+.logo{text-align:center;margin-bottom:18px;}
+.logo-icon{width:46px;height:46px;background:#E8601C;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:8px;}
+.logo h1{font-size:18px;font-weight:900;color:#E0E6F0;}
+.logo h1 span{color:#E8601C;}
+.logo p{font-size:11px;color:#7A8BA0;margin-top:3px;}
+.lbl{display:block;font-size:10px;font-weight:700;color:#AAB8CC;letter-spacing:0.5px;margin-bottom:5px;text-align:left;}
+.inp{display:block;width:100%;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.2);border-radius:8px;padding:10px 12px;color:#E0E6F0;font-size:14px;outline:none;margin-bottom:12px;box-sizing:border-box;}
+.inp:focus{border-color:#E8601C;}
+.inp.err{border-color:#E74C3C!important;}
+.pw-wrap{position:relative;}
+.pw-wrap .inp{padding-right:40px;margin-bottom:0;}
+.eye{position:absolute;right:10px;top:10px;background:none;border:none;cursor:pointer;font-size:15px;color:#7A8BA0;padding:0;}
+.err-msg{display:none;background:rgba(231,76,60,0.15);border:1px solid rgba(231,76,60,0.4);border-radius:7px;padding:8px 12px;font-size:12px;color:#E74C3C;margin:10px 0;text-align:center;}
+.submit{display:block;width:100%;padding:11px;background:#E8601C;border:none;border-radius:8px;color:white;font-size:14px;font-weight:700;cursor:pointer;margin-top:14px;font-family:Arial,sans-serif;}
+.submit:hover{background:#F4844A;}
+
+/* APP */
+#app{min-height:100vh;}
+.layout{display:flex;min-height:100vh;}
+#app .sidebar{width:235px;background:#111D30;border-right:1px solid rgba(255,255,255,0.07);display:flex;flex-direction:column;position:fixed;top:0;bottom:0;left:0;overflow-y:auto;z-index:10;}
+.sb-top{padding:20px 16px 14px;border-bottom:1px solid rgba(255,255,255,0.07);}
+.sb-logo{font-size:17px;font-weight:900;color:#E0E6F0;}
+.sb-logo span{color:#E8601C;}
+.badge{display:inline-block;margin-top:7px;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700;text-transform:uppercase;}
+.badmin{background:rgba(232,96,28,0.2);color:#E8601C;}
+.buser{background:rgba(52,152,219,0.15);color:#3498DB;}
+.nsec{padding:12px 14px 4px;font-size:10px;font-weight:700;color:#7A8BA0;text-transform:uppercase;letter-spacing:1px;}
+.ni{display:flex;align-items:center;gap:10px;padding:9px 13px;margin:2px 7px;border-radius:9px;cursor:pointer;font-size:13px;color:#7A8BA0;}
+.ni:hover{background:rgba(255,255,255,0.05);color:#E0E6F0;}
+.ni.act{background:rgba(232,96,28,0.15);color:#E8601C;}
+.sb-bot{margin-top:auto;padding:12px 8px;border-top:1px solid rgba(255,255,255,0.07);}
+.chip{display:flex;align-items:center;gap:9px;padding:9px;background:rgba(255,255,255,0.04);border-radius:9px;}
+.av{width:32px;height:32px;border-radius:50%;background:#E8601C;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;flex-shrink:0;}
+.ui{flex:1;overflow:hidden;}
+.ui strong{display:block;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.ui small{display:block;font-size:10px;color:#7A8BA0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.logbtn{background:none;border:none;cursor:pointer;color:#7A8BA0;font-size:17px;padding:3px;}
+.logbtn:hover{color:#E74C3C;}
+.main{margin-left:235px;padding:26px;flex:1;min-height:100vh;overflow-y:auto;-webkit-overflow-scrolling:touch;}
+.pg{display:none;} .pg.act{display:block;}
+.ph{margin-bottom:20px;}
+.ph h1{font-size:21px;font-weight:900;}
+.ph p{font-size:13px;color:#7A8BA0;margin-top:3px;}
+
+/* STATS */
+.sgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-bottom:20px;}
+.sc{background:#0F3460;border:1px solid rgba(255,255,255,0.07);border-radius:13px;padding:16px;}
+.sc .si{font-size:19px;margin-bottom:7px;}
+.sc .sv{font-size:24px;font-weight:900;}
+.sc .sl{font-size:11px;color:#7A8BA0;margin-top:3px;}
+.sc .st{font-size:11px;margin-top:5px;}
+.tup{color:#2ECC71;} .tdn{color:#E74C3C;}
+
+/* CARD */
+.card{background:#0F3460;border:1px solid rgba(255,255,255,0.07);border-radius:13px;overflow:hidden;margin-bottom:18px;}
+.chdr{padding:13px 18px;border-bottom:1px solid rgba(255,255,255,0.07);display:flex;align-items:center;justify-content:space-between;}
+.chdr h3{font-size:14px;font-weight:800;}
+table{width:100%;border-collapse:collapse;}
+th{padding:9px 14px;font-size:11px;font-weight:700;color:#7A8BA0;text-transform:uppercase;background:rgba(0,0,0,0.2);border-bottom:1px solid rgba(255,255,255,0.06);text-align:left;}
+td{padding:11px 14px;font-size:13px;border-bottom:1px solid rgba(255,255,255,0.04);}
+tr:last-child td{border:none;}
+.bdg{display:inline-block;padding:3px 9px;border-radius:20px;font-size:11px;font-weight:700;}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;gap:5px;padding:7px 13px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;border:none;font-family:Arial;}
+.bsm{padding:5px 10px;font-size:11px;}
+.borg{background:#E8601C;color:white;} .borg:hover{background:#F4844A;}
+.bgry{background:rgba(255,255,255,0.07);color:#E0E6F0;border:1px solid rgba(255,255,255,0.1);}
+.bred{background:rgba(231,76,60,0.12);color:#E74C3C;border:1px solid rgba(231,76,60,0.25);}
+.bgrn{background:rgba(46,204,113,0.12);color:#2ECC71;border:1px solid rgba(46,204,113,0.25);}
+.bgps{width:100%;display:flex;align-items:center;justify-content:center;gap:5px;padding:8px;background:rgba(66,133,244,0.12);color:#4285F4;border:1px solid rgba(66,133,244,0.3);border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;font-family:Arial;margin-top:7px;}
+
+/* TOOLBAR */
+.tbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;gap:10px;}
+.sbox{position:relative;flex:1;max-width:300px;}
+.sbox input{width:100%;background:#0F3460;border:1px solid rgba(255,255,255,0.08);border-radius:8px;padding:9px 13px 9px 34px;color:#E0E6F0;font-size:13px;outline:none;}
+.sbox .si{position:absolute;left:10px;top:50%;transform:translateY(-50%);}
+
+/* PUMPS */
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;}
+.pcard2{background:#0F3460;border:1px solid rgba(255,255,255,0.07);border-radius:13px;overflow:hidden;position:relative;}
+.pimg{height:100px;background:linear-gradient(135deg,#071020,#0d2a45);display:flex;align-items:center;justify-content:center;font-size:44px;position:relative;}
+.pdot{position:absolute;top:9px;right:9px;width:10px;height:10px;border-radius:50%;}
+.dok{background:#2ECC71;box-shadow:0 0 7px #2ECC71;} .dno{background:#E74C3C;box-shadow:0 0 7px #E74C3C;}
+.pbdy{padding:13px;}
+.pbdy h4{font-size:14px;font-weight:800;margin-bottom:6px;}
+.pspecs{font-size:12px;color:#7A8BA0;line-height:1.8;}
+.pact{display:flex;gap:7px;margin-top:11px;padding-top:9px;border-top:1px solid rgba(255,255,255,0.06);}
+.pgco{font-size:10px;color:#7A8BA0;text-align:center;margin-top:3px;font-family:monospace;}
+.delov{position:absolute;inset:0;background:rgba(180,30,30,0.93);display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;border-radius:13px;}
+.delov.show{display:flex;}
+.delov p{color:white;font-size:13px;font-weight:700;text-align:center;}
+.bwht{background:white;color:#C0392B;border:none;border-radius:7px;padding:7px 16px;font-size:12px;font-weight:700;cursor:pointer;}
+.btrs{background:rgba(255,255,255,0.2);color:white;border:none;border-radius:7px;padding:7px 16px;font-size:12px;cursor:pointer;}
+
+/* AVAIL */
+.agrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px;}
+.acard{background:#0F3460;border:2px solid rgba(46,204,113,0.25);border-radius:13px;padding:18px;text-align:center;}
+.acard .ae{font-size:40px;margin-bottom:9px;}
+.acard h4{font-size:14px;font-weight:800;}
+.acard .as{font-size:12px;color:#7A8BA0;margin-top:4px;}
+.gdot{width:7px;height:7px;background:#2ECC71;border-radius:50%;display:inline-block;margin-right:4px;box-shadow:0 0 5px #2ECC71;}
+
+/* CALENDAR */
+.calgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;}
+.caldh{text-align:center;padding:5px 0;font-size:10px;font-weight:700;color:#7A8BA0;text-transform:uppercase;}
+.calday{background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.06);border-radius:6px;padding:6px;min-height:65px;cursor:pointer;}
+.calday:hover{background:rgba(232,96,28,0.08);}
+.calday.today{border-color:#E8601C;}
+.calday.other{opacity:0.3;pointer-events:none;}
+.calday.cal-inrange{background:rgba(232,96,28,0.12);border-color:rgba(232,96,28,0.3);}
+.calday.cal-start,.calday.cal-end{background:rgba(232,96,28,0.3);border-color:#E8601C;}
+.dn{font-size:11px;font-weight:800;margin-bottom:2px;}
+.calev{font-size:10px;padding:2px 4px;border-radius:3px;margin-bottom:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.calnav{display:flex;align-items:center;gap:9px;}
+.calnav button{background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.1);border-radius:6px;color:#E0E6F0;padding:5px 11px;cursor:pointer;font-size:13px;}
+.calml{font-size:14px;font-weight:800;min-width:140px;text-align:center;}
+.bblue{background:rgba(52,152,219,0.08);border:1px solid rgba(52,152,219,0.2);border-radius:9px;padding:11px 14px;font-size:13px;color:#3498DB;margin-bottom:14px;}
+.badmin-b{background:rgba(232,96,28,0.07);border:1px solid rgba(232,96,28,0.18);border-radius:9px;padding:11px 14px;font-size:13px;color:#E8601C;margin-bottom:14px;}
+
+/* MODAL */
+.mov{position:fixed;inset:0;background:rgba(0,0,0,0.78);display:none;align-items:center;justify-content:center;z-index:999;}
+.mov.open{display:flex;}
+.mdl{background:#111D30;border:1px solid rgba(255,255,255,0.09);border-radius:16px;width:450px;max-width:95vw;max-height:90vh;overflow-y:auto;}
+.mhdr{padding:16px 20px;border-bottom:1px solid rgba(255,255,255,0.08);display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:#111D30;z-index:1;}
+.mhdr h3{font-size:14px;font-weight:800;}
+.mcls{background:none;border:none;cursor:pointer;color:#7A8BA0;font-size:20px;}
+.mbdy{padding:20px;}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;}
+.fg{margin-bottom:12px;}
+.fg label{display:block;font-size:11px;font-weight:700;color:#7A8BA0;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:5px;}
+.fg input,.fg select{width:100%;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.09);border-radius:8px;padding:10px 12px;color:#E0E6F0;font-size:13px;outline:none;font-family:Arial;}
+.fg input:focus,.fg select:focus{border-color:#E8601C;}
+.mftr{display:flex;justify-content:flex-end;gap:9px;margin-top:6px;}
+
+/* WA */
+.wawrap{background:#111B21;border-radius:11px;overflow:hidden;border:1px solid rgba(255,255,255,0.08);}
+.watop{background:#202C33;padding:10px 14px;display:flex;align-items:center;gap:10px;}
+.waav{width:34px;height:34px;background:#1B5E8A;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;}
+.waname{font-size:13px;font-weight:700;color:#E9EDEF;}
+.wasub{font-size:11px;color:#8696A0;}
+.wamsgs{padding:13px;background:#0B141A;min-height:140px;}
+.wabbl{background:#005C4B;border-radius:8px 8px 2px 8px;padding:10px 14px;max-width:90%;margin-left:auto;direction:rtl;}
+.wabbl p{font-size:13px;line-height:1.7;color:#E9EDEF;margin:0;}
+.watime{font-size:10px;color:#8696A0;text-align:left;margin-top:4px;}
+.wabtns{display:flex;gap:9px;margin-top:13px;}
+.wabtn{flex:1;padding:10px;border:none;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;font-family:Arial;}
+.waok{background:#00A884;color:white;} .wano{background:rgba(231,76,60,0.15);color:#E74C3C;border:1px solid rgba(231,76,60,0.3);}
+.warep{margin-top:11px;padding:10px 13px;border-radius:8px;font-size:13px;font-weight:700;text-align:center;display:none;}
+
+/* NOTIF */
+#notif{position:fixed;bottom:22px;right:22px;background:#0F3460;border-radius:11px;padding:12px 18px;font-size:13px;font-weight:600;z-index:9999;display:flex;align-items:center;gap:9px;box-shadow:0 8px 30px rgba(0,0,0,0.5);transform:translateX(160%);transition:transform 0.3s;max-width:300px;}
+#notif.show{transform:translateX(0);}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="login">
+  <div class="box">
+    <div class="logo">
+      <div class="logo-icon">&#x1F3D7;</div>
+      <h1>Beton <span>Reserve</span></h1>
+      <p>Systeme de gestion des pompes a beton</p>
+    </div>
+    <label class="lbl">Identifiant</label>
+    <input class="inp" id="fu" type="text" placeholder="Entrez votre identifiant" autocomplete="off">
+    <label class="lbl">Mot de passe</label>
+    <div class="pw-wrap">
+      <input class="inp" id="fp" type="password" placeholder="&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;" autocomplete="off">
+      <button class="eye" type="button" onclick="var f=document.getElementById('fp');f.type=f.type==='password'?'text':'password';">&#x1F441;</button>
+    </div>
+    <div class="err-msg" id="errmsg">&#x26A0; Identifiant ou mot de passe incorrect</div>
+    <button class="submit" type="button" onclick="doLogin()">Se connecter</button>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="app">
+  <div class="layout">
+    <div class="sidebar">
+      <div class="sb-top">
+        <div class="sb-logo">Beton <span>Reserve</span></div>
+        <span class="badge badmin" id="sbbadge">Admin</span>
+      </div>
+      <div id="nav-a">
+        <div class="nsec">Principal</div>
+        <div class="ni act" onclick="goPage('dash')">&#x1F4CA; Dashboard</div>
+        <div class="ni" onclick="goPage('resa')">&#x1F4CB; Reservations</div>
+        <div class="nsec">Ressources</div>
+        <div class="ni" onclick="goPage('cat')">&#x1F69B; Catalogue Pompes</div>
+        <div class="nsec">Planning</div>
+        <div class="ni" onclick="goPage('cal')">&#x1F4C5; Calendrier Global</div>
+        <div class="nsec">Communication</div>
+        <div class="ni" onclick="openWA()">&#x1F4AC; Message WhatsApp</div>
+      </div>
+      <div id="nav-u" style="display:none;">
+        <div class="nsec">Principal</div>
+        <div class="ni act" onclick="goPage('udash')">&#x1F4CA; Mon Dashboard</div>
+        <div class="nsec">Ressources</div>
+        <div class="ni" onclick="goPage('dispo')">&#x1F69B; Pompes Disponibles</div>
+        <div class="nsec">Planning</div>
+        <div class="ni" onclick="goPage('ucal')">&#x1F4C5; Mon Calendrier</div>
+      </div>
+      <div class="sb-bot">
+        <div class="chip">
+          <div class="av" id="uav">A</div>
+          <div class="ui"><strong id="uname">Admin</strong><small id="usub">BR-ADM-001</small></div>
+          <button class="logbtn" onclick="doLogout()">&#x23CF;</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="main">
+      <!-- DASHBOARD ADMIN -->
+      <div class="pg act" id="pg-dash">
+        <div class="ph" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+          <div><h1>Tableau de Bord</h1><p>Vue globale de l'activite en temps reel</p></div>
+          <button class="btn borg" onclick="exportExcel()">&#x1F4E5; Exporter en Excel</button>
+        </div>
+        <div class="sgrid">
+          <div class="sc"><div class="si">&#x1F69B;</div><div class="sv" id="st-dispo">6</div><div class="sl">Pompes disponibles</div><div class="st tup">&#9650; 2 depuis hier</div></div>
+          <div class="sc"><div class="si">&#x1F4CB;</div><div class="sv">7</div><div class="sl">Reservations en cours</div><div class="st tdn">&#9660; 1 annulee</div></div>
+          <div class="sc"><div class="si">&#x1F477;</div><div class="sv">18</div><div class="sl">Conducteurs actifs</div><div class="st tup">&#9650; 3 en mission</div></div>
+          <div class="sc"><div class="si">&#x1F4E6;</div><div class="sv">245 m3</div><div class="sl">Volume livre ce mois</div><div class="st tup">&#9650; +12%</div></div>
+        </div>
+        <div class="card">
+          <div class="chdr"><h3>Reservations recentes</h3><button class="btn borg bsm" onclick="goPage('resa')">Voir tout</button></div>
+          <table><thead><tr><th>N</th><th>Client</th><th>Pompe</th><th>Date</th><th>Volume</th><th>Statut</th><th>WA</th></tr></thead>
+          <tbody id="tb-d"></tbody></table>
+        </div>
+      </div>
+
+      <!-- RESERVATIONS -->
+      <div class="pg" id="pg-resa">
+        <div class="ph"><h1>Gestion des Reservations</h1><p>Toutes les reservations</p></div>
+        <div class="card">
+          <div class="chdr"><h3>Toutes les Reservations</h3><button class="btn borg bsm" onclick="openResaModal()">+ Nouvelle reservation</button></div>
+          <table><thead><tr><th>N</th><th>Client</th><th>Pompe</th><th>Conducteur</th><th>Date</th><th>Volume</th><th>Statut</th><th>WA</th></tr></thead>
+          <tbody id="tb-r"></tbody></table>
+        </div>
+      </div>
+
+      <!-- CATALOGUE -->
+      <div class="pg" id="pg-cat">
+        <div class="ph"><h1>Catalogue des Pompes</h1><p>Gerez le parc de pompes</p></div>
+        <div class="tbar">
+          <div class="sbox"><span class="si">&#x1F50D;</span><input id="psearch" placeholder="Rechercher..." oninput="renderPumps(this.value)"></div>
+          <div id="atoolbar" style="display:none;gap:9px;"><button class="btn borg" onclick="openAddModal()">+ Ajouter une pompe</button></div>
+        </div>
+        <div class="badmin-b" id="abanner" style="display:none;">&#x1F6E1; Mode Administrateur — Ajout et suppression actives</div>
+        <div class="pgrid" id="pgrid"></div>
+      </div>
+
+      <!-- CALENDRIER -->
+      <div class="pg" id="pg-cal">
+        <div class="ph"><h1>Calendrier Global</h1><p>Toutes les missions planifiees</p></div>
+        <div class="card">
+          <div class="chdr">
+            <div class="calnav">
+              <button onclick="prevM()">&#8249;</button>
+              <span class="calml" id="callbl">Mars 2024</span>
+              <button onclick="nextM()">&#8250;</button>
+            </div>
+          </div>
+          <div style="padding:13px;">
+            <div id="cal-sel-bar" style="display:none;align-items:center;justify-content:space-between;background:rgba(232,96,28,0.1);border:1px solid rgba(232,96,28,0.3);border-radius:8px;padding:9px 14px;margin-bottom:11px;">
+              <span id="cal-sel-info" style="font-size:13px;color:#E8601C;font-weight:700;"></span>
+              <div style="display:flex;gap:8px;">
+                <button onclick="openCalResaModal()" style="background:#E8601C;border:none;border-radius:6px;padding:6px 13px;color:white;font-size:12px;font-weight:700;cursor:pointer;">+ Reserver</button>
+                <button onclick="clearCalSel()" style="background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.1);border-radius:6px;padding:6px 10px;color:#7A8BA0;font-size:12px;cursor:pointer;">x Effacer</button>
+              </div>
+            </div>
+            <div class="calgrid" id="cal-h"></div>
+            <div class="calgrid" id="cal-d" style="margin-top:3px;user-select:none;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- USER DASHBOARD -->
+      <div class="pg" id="pg-udash">
+        <div class="ph" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+          <div><h1>&#x1F4CA; Mon Dashboard</h1><p>Central Beton Had Soualem</p></div>
+          <button class="btn borg" onclick="exportExcelUser()">&#x1F4E5; Exporter en Excel</button>
+        </div>
+        <div class="sgrid">
+          <div class="sc"><div class="si">&#x1F69B;</div><div class="sv" id="u-dispo">0</div><div class="sl">Pompes disponibles</div></div>
+          <div class="sc"><div class="si">&#x1F4CB;</div><div class="sv" id="u-resa">0</div><div class="sl">Mes reservations</div></div>
+          <div class="sc"><div class="si">&#x1F4E6;</div><div class="sv" id="u-vol">0</div><div class="sl">Volume (m3)</div></div>
+          <div class="sc"><div class="si">&#x2705;</div><div class="sv" id="u-conf">0</div><div class="sl">Confirmees</div></div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+          <div class="card"><div class="chdr"><h3>&#x1F69B; Pompes Disponibles</h3><button class="btn borg bsm" onclick="goPage('dispo')">Voir tout</button></div><div style="padding:13px;" id="u-pompes-preview"></div></div>
+          <div class="card"><div class="chdr"><h3>&#x1F4CB; Mes Reservations</h3></div><table><thead><tr><th>Pompe</th><th>Date</th><th>Volume</th><th>Statut</th></tr></thead><tbody id="u-resa-tb"></tbody></table></div>
+        </div>
+      </div>
+
+      <!-- MON CALENDRIER -->
+      <div class="pg" id="pg-ucal">
+        <div class="ph"><h1>Mon Calendrier</h1><p>Vos missions personnelles</p></div>
+        <div class="bblue">&#x1F3ED; Central Beton Had Soualem — ID: BR-CHS-047</div>
+        <div class="card"><div class="chdr"><h3>Mars 2024</h3></div>
+          <div style="padding:13px;">
+            <div class="calgrid" id="ucal-h"></div>
+            <div class="calgrid" id="ucal-d" style="margin-top:3px;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- POMPES DISPO -->
+      <div class="pg" id="pg-dispo">
+        <div class="ph"><h1>Pompes Disponibles</h1><p>Pompes libres — pretes a reserver</p></div>
+        <div class="bblue">&#x2139; Vue restreinte — Central Beton Had Soualem</div>
+        <div class="agrid" id="agrid"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- WA MODAL -->
+<div class="mov" id="wa-modal">
+  <div class="mdl">
+    <div class="mhdr"><h3>&#x1F4AC; Message WhatsApp</h3><button class="mcls" onclick="closeWA()">&#x2715;</button></div>
+    <div class="mbdy">
+      <div class="wawrap">
+        <div class="watop"><div class="waav">&#x1F3ED;</div><div><div class="waname">Central Beton Had Soualem</div><div class="wasub">ID: BR-CHS-047</div></div></div>
+        <div class="wamsgs"><div class="wabbl">
+          <p>&#x633;&#x644;&#x627;&#x645; &#x639;&#x644;&#x64A;&#x643;&#x645; &#x648;&#x631;&#x62D;&#x645;&#x629; &#x627;&#x644;&#x644;&#x647; &#x648;&#x628;&#x631;&#x643;&#x627;&#x62A;&#x647; &#x1F64F;<br>&#x623;&#x62E;&#x64A; &#x627;&#x644;&#x643;&#x631;&#x64A;&#x645;&#x60C; &#x645;&#x647;&#x645;&#x651;&#x629; &#x62C;&#x62F;&#x64A;&#x62F;&#x629;&#x3A;<br>&#x1F4C5; 25 &#x645;&#x627;&#x631;&#x633; 2024<br>&#x1F3D7; &#x648;&#x631;&#x634;&#x629; &#x62D;&#x645;&#x64A;&#x62F;&#x648;<br>&#x1F69B; SANY 39m &mdash; 120 &#x645;3<br>&#x23F0; 06:00 &#x635;&#x628;&#x627;&#x62D;&#x64B;&#x627;<br>&#x64A;&#x631;&#x62C;&#x649; &#x627;&#x644;&#x631;&#x62F;: &#x2705; &#x642;&#x628;&#x648;&#x644; &#x623;&#x648; &#x274C; &#x631;&#x641;&#x636;</p>
+          <div class="watime">10:32 &#x2713;&#x2713;</div>
+        </div></div>
+      </div>
+      <div class="wabtns">
+        <button class="wabtn waok" onclick="waRep(true)">&#x2705; &#x642;&#x628;&#x648;&#x644; &#x627;&#x644;&#x645;&#x647;&#x645;&#x629;</button>
+        <button class="wabtn wano" onclick="waRep(false)">&#x274C; &#x631;&#x641;&#x636; &#x627;&#x644;&#x645;&#x647;&#x645;&#x629;</button>
+      </div>
+      <div class="warep" id="warep"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ADD MODAL -->
+<div class="mov" id="add-modal">
+  <div class="mdl">
+    <div class="mhdr"><h3>&#x1F69B; Ajouter une pompe</h3><button class="mcls" onclick="closeAdd()">&#x2715;</button></div>
+    <div class="mbdy">
+      <div class="frow">
+        <div class="fg"><label>Reference</label><input id="pr" placeholder="ex: SANY 47m"></div>
+        <div class="fg"><label>Type</label><select id="pt"><option>Pompe sur bras</option><option>Pompe fixe</option><option>Pompe mobile</option><option>Mini-pompe</option></select></div>
+      </div>
+      <div class="frow">
+        <div class="fg"><label>Debit (m3/h)</label><input id="pd" type="number" placeholder="90"></div>
+        <div class="fg"><label>Portee (m)</label><input id="pp" type="number" placeholder="39"></div>
+      </div>
+      <div class="frow">
+        <div class="fg"><label>Latitude GPS</label><input id="plat" placeholder="36.7372"></div>
+        <div class="fg"><label>Longitude GPS</label><input id="plng" placeholder="3.0865"></div>
+      </div>
+      <div class="fg"><label>Disponibilite</label><select id="pok"><option value="1">Disponible</option><option value="0">Indisponible</option></select></div>
+      <div class="mftr"><button class="btn bgry" onclick="closeAdd()">Annuler</button><button class="btn borg" onclick="addPump()">Confirmer</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- RESA MODAL -->
+<div class="mov" id="resa-modal">
+  <div class="mdl">
+    <div class="mhdr"><h3>&#x1F4CB; Nouvelle Reservation</h3><button class="mcls" onclick="closeResaModal()">&#x2715;</button></div>
+    <div class="mbdy">
+      <div class="frow">
+        <div class="fg"><label>Client</label><input id="r-client" placeholder="ex: SNC Hamidou"></div>
+        <div class="fg"><label>Conducteur</label><input id="r-cond" placeholder="ex: Karim M."></div>
+      </div>
+      <div class="frow">
+        <div class="fg"><label>Pompe</label><select id="r-pompe"></select></div>
+        <div class="fg"><label>Date</label><input id="r-date" type="date"><div id="cal-date-note" style="font-size:11px;color:#E8601C;margin-top:3px;font-weight:600;"></div></div>
+      </div>
+      <div class="frow">
+        <div class="fg"><label>Volume (m3)</label><input id="r-vol" type="number" placeholder="80"></div>
+        <div class="fg"><label>Heure</label><input id="r-heure" type="time" value="07:00"></div>
+      </div>
+      <div class="fg"><label>Adresse chantier</label><input id="r-adr" placeholder="ex: Alger, Bab El Oued"></div>
+      <div class="fg"><label>Statut</label><select id="r-st"><option value="En attente">En attente</option><option value="Confirmee">Confirmee</option><option value="Planifiee">Planifiee</option></select></div>
+      <div style="background:rgba(37,211,102,0.07);border:1px solid rgba(37,211,102,0.2);border-radius:8px;padding:10px 13px;margin-bottom:12px;font-size:12px;color:#2ECC71;">&#x1F4AC; Message WhatsApp envoye automatiquement apres confirmation.</div>
+      <div class="mftr"><button class="btn bgry" onclick="closeResaModal()">Annuler</button><button class="btn borg" onclick="addResa()">&#x2713; Confirmer</button></div>
+    </div>
+  </div>
+</div>
+
+<div id="notif" style="border:1px solid rgba(46,204,113,0.4);color:#E0E6F0;"></div>
+
+<script>
+window.onerror = function(msg, src, line) {
+  document.body.innerHTML = '<div style="color:red;padding:20px;font-size:14px;background:#fff;">ERREUR JS: ' + msg + ' ligne ' + line + '</div>';
+  return true;
+};
+var USERS={'BR-ADM-001':{pw:'Beton@2024!',role:'admin',name:'Administrateur',sub:'BR-ADM-001',av:'A'},'BR-CHS-047':{pw:'CHS#2024$',role:'user',name:'Central Had Soualem',sub:'BR-CHS-047',av:'C'}};
+var pumps = [
+  {id:1,ref:'SANY 39m',       type:'Pompe sur bras',debit:120,portee:39,ok:true, lat:36.7372,lng:3.0865},
+  {id:2,ref:'SANY 35m',       type:'Pompe sur bras',debit:100,portee:35,ok:true, lat:36.7215,lng:3.1102},
+  {id:3,ref:'BPS-32-4RZ',     type:'Pompe sur bras',debit:80, portee:32,ok:true, lat:36.7480,lng:3.0620},
+  {id:4,ref:'BP-42S-Premium', type:'Pompe mobile',  debit:100,portee:42,ok:true, lat:36.7310,lng:3.0950},
+  {id:5,ref:'BPS-28-Mini',    type:'Mini-pompe',    debit:45, portee:28,ok:true, lat:36.7550,lng:3.0780},
+  {id:6,ref:'BP-52XL',        type:'Pompe fixe',    debit:130,portee:52,ok:false,lat:36.7180,lng:3.1250},
+  {id:7,ref:'BPS-36-RZ',      type:'Pompe sur bras',debit:90, portee:36,ok:true, lat:36.7420,lng:3.0710},
+  {id:8,ref:'BP-62-Ultra',    type:'Pompe mobile',  debit:160,portee:62,ok:false,lat:36.7640,lng:3.0530}
+];
+var RESA = [
+  {id:'001',client:'SNC Hamidou',  pompe:'SANY 39m',       cond:'Karim M.',  date:'24 Mars',vol:'80 m3', st:'Confirmee'},
+  {id:'002',client:'ETS Benali',   pompe:'BP-42S-Premium', cond:'Samir B.',  date:'25 Mars',vol:'120 m3',st:'En attente'},
+  {id:'003',client:'SARL Kaci',    pompe:'SANY 35m',       cond:'Youcef A.', date:'26 Mars',vol:'60 m3', st:'Planifiee'},
+  {id:'004',client:'Grp Meziane',  pompe:'BP-52XL',        cond:'Hocine K.', date:'27 Mars',vol:'200 m3',st:'Annulee'},
+  {id:'005',client:'BTP Sud-Est',  pompe:'BPS-36-RZ',      cond:'Djamel O.', date:'28 Mars',vol:'95 m3', st:'Confirmee'}
+];
+var AEV={'24':[{t:'SANY 39m - 80m3',c:'#E8601C'},{t:'Entretien BP-62',c:'#3498DB'}],'25':[{t:'Benali - 120m3',c:'#E8601C'}],'26':[{t:'Kaci - 60m3',c:'#2ECC71'}],'28':[{t:'BTP Sud 95m3',c:'#E8601C'}],'30':[{t:'Maintenance',c:'#3498DB'}]};
+
+var UEV={'24':[{t:'SANY 39m 06:00',c:'#E8601C'}],'28':[{t:'BTP Sud 07:30',c:'#2ECC71'}]};
+
+var MONTHS=['Janvier','Fevrier','Mars','Avril','Mai','Juin','Juillet','Aout','Septembre','Octobre','Novembre','Decembre'];
+var WDAYS=['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'];
+var calM=2,calY=2024,curRole=null,ntTimer=null;
+var selStart=null,selEnd=null,selActive=false;
+
+function sc(s){
+  if(s==='Confirmee') return {bg:'rgba(46,204,113,0.15)',c:'#2ECC71'};
+  if(s==='En attente') return {bg:'rgba(243,156,18,0.15)',c:'#F39C12'};
+  if(s==='Planifiee') return {bg:'rgba(52,152,219,0.15)',c:'#3498DB'};
+  return {bg:'rgba(231,76,60,0.15)',c:'#E74C3C'};
+}
+
+function doLogin(){
+  var u=document.getElementById('fu').value.trim();
+  var p=document.getElementById('fp').value;
+  var em=document.getElementById('errmsg');
+  em.style.display='none';
+  if(!u||!p){em.style.display='block';return;}
+  var user=USERS[u];
+  if(!user||user.pw!==p){
+    em.style.display='block';
+    document.getElementById('fu').className='inp err';
+    document.getElementById('fp').className='inp err';
+    return;
+  }
+  curRole=user.role;
+  document.getElementById('login').style.display='none';
+  document.getElementById('app').style.display='block'; document.getElementById('app').style.minHeight='100vh';
+  document.getElementById('uav').textContent=user.av;
+  document.getElementById('uname').textContent=user.name;
+  document.getElementById('usub').textContent=user.sub;
+  if(curRole==='admin'){
+    document.getElementById('sbbadge').className='badge badmin';
+    document.getElementById('sbbadge').textContent='Admin';
+    document.getElementById('nav-a').style.display='block';
+    document.getElementById('nav-u').style.display='none';
+    document.getElementById('atoolbar').style.display='flex';
+    document.getElementById('abanner').style.display='block';
+    goPage('dash');
+  }else{
+    document.getElementById('sbbadge').className='badge buser';
+    document.getElementById('sbbadge').textContent='Central BHS';
+    document.getElementById('nav-a').style.display='none';
+    document.getElementById('nav-u').style.display='block';
+    document.getElementById('atoolbar').style.display='none';
+    document.getElementById('abanner').style.display='none';
+    goPage('udash');
+  }
+  renderAll();
+}
+
+function doLogout(){
+  curRole=null;
+  document.getElementById('app').style.display='none';
+  document.getElementById('login').style.display='flex';
+  document.getElementById('fu').value='';
+  document.getElementById('fp').value='';
+  document.getElementById('errmsg').style.display='none';
+  document.getElementById('fu').className='inp';
+  document.getElementById('fp').className='inp';
+}
+
+function goPage(id){
+  var pgs=document.querySelectorAll('.pg');
+  for(var i=0;i<pgs.length;i++) pgs[i].className='pg';
+  var el=document.getElementById('pg-'+id);
+  if(el) el.className='pg act';
+  var ns=document.querySelectorAll('.ni');
+  for(var i=0;i<ns.length;i++) ns[i].className='ni';
+  for(var i=0;i<ns.length;i++){
+    var oc=ns[i].getAttribute('onclick');
+    if(oc&&oc.indexOf("'"+id+"'")>-1) ns[i].className='ni act';
+  }
+}
+
+function renderAll(){
+  renderDash(); renderResa(); renderPumps(''); renderCal(); renderUCal(); renderAvail(); renderUDash();
+  document.getElementById('st-dispo').textContent=pumps.filter(function(p){return p.ok;}).length;
+}
+function renderDash(){
+  var h='';
+  for(var i=0;i<Math.min(4,RESA.length);i++){
+    var r=RESA[i],s=sc(r.st);
+    h+='<tr><td><b>#'+r.id+'</b></td><td>'+r.client+'</td><td>'+r.pompe+'</td><td>'+r.date+'</td><td>'+r.vol+'</td>';
+    h+='<td><span class="bdg" style="background:'+s.bg+';color:'+s.c+'">'+r.st+'</span></td>';
+    h+='<td><button class="btn bgry bsm" onclick="openWA()">&#x1F4AC; WA</button></td></tr>';
+  }
+  document.getElementById('tb-d').innerHTML=h;
+}
+function renderResa(){
+  var h='';
+  for(var i=0;i<RESA.length;i++){
+    var r=RESA[i],s=sc(r.st);
+    h+='<tr><td><b>#'+r.id+'</b></td><td>'+r.client+'</td><td>'+r.pompe+'</td><td>'+r.cond+'</td><td>'+r.date+'</td><td>'+r.vol+'</td>';
+    h+='<td><span class="bdg" style="background:'+s.bg+';color:'+s.c+'">'+r.st+'</span></td>';
+    h+='<td><button class="btn bgry bsm" onclick="openWA()">&#x1F4AC;</button></td></tr>';
+  }
+  document.getElementById('tb-r').innerHTML=h;
+}
+function renderPumps(filter){
+  var list=pumps.filter(function(p){return p.ref.toLowerCase().indexOf((filter||'').toLowerCase())>-1;});
+  var h='';
+  for(var i=0;i<list.length;i++){
+    var p=list[i];
+    h+='<div class="pcard2" id="pc'+p.id+'">';
+    h+='<div class="pimg">&#x1F69B;<div class="pdot '+(p.ok?'dok':'dno')+'"></div></div>';
+    h+='<div class="pbdy"><h4>'+p.ref+'</h4>';
+    h+='<div class="pspecs">&#x1F527; '+p.type+'<br>&#x1F4A7; Debit: '+p.debit+' m3/h<br>&#x1F4CF; Portee: '+p.portee+' m<br>'+(p.ok?'&#x2705; Disponible':'&#x1F534; En service')+'</div>';
+    if(curRole==='admin'){
+      h+='<div class="pact"><button class="btn bred bsm" onclick="askDel('+p.id+')">&#x1F5D1; Supprimer</button><button class="btn bgry bsm" style="flex:1">Details</button></div>';
+    }
+    if(p.lat&&p.lng){
+      h+='<button class="bgps" onclick="openGPS('+p.lat+','+p.lng+',\''+p.ref+'\')">&#x1F4CD; Voir sur Google Maps</button>';
+      h+='<div class="pgcoords">'+p.lat+', '+p.lng+'</div>';
+    }
+    h+='</div>';
+    h+='<div class="delov" id="dov'+p.id+'"><p>Supprimer<br><b>'+p.ref+'</b> ?</p>';
+    h+='<div class="delov-btns"><button class="bwht" onclick="confirmDel('+p.id+')">Confirmer</button><button class="btrs" onclick="cancelDel('+p.id+')">Annuler</button></div>';
+    h+='</div></div>';
+  }
+  document.getElementById('pgrid').innerHTML=h;
+}
+function askDel(id){document.getElementById('dov'+id).classList.add('show');}
+function cancelDel(id){document.getElementById('dov'+id).classList.remove('show');}
+function confirmDel(id){
+  var ref='';
+  for(var i=0;i<pumps.length;i++){if(pumps[i].id===id){ref=pumps[i].ref;break;}}
+  pumps=pumps.filter(function(p){return p.id!==id;});
+  renderPumps(document.getElementById('psearch').value);
+  renderAvail();
+  document.getElementById('st-dispo').textContent=pumps.filter(function(p){return p.ok;}).length;
+  notif('&#x2705; Pompe '+ref+' supprimee','rgba(46,204,113,0.4)');
+}
+function renderAvail(){
+  var list=pumps.filter(function(p){return p.ok;});
+  var h='';
+  for(var i=0;i<list.length;i++){
+    var p=list[i];
+    h+='<div class="acard"><div class="ae">&#x1F69B;</div><h4>'+p.ref+'</h4>';
+    h+='<div class="as"><span class="gdot"></span>Disponible</div>';
+    h+='<div class="as" style="margin-top:4px;">&#x1F4A7; '+p.debit+' m3/h &middot; &#x1F4CF; '+p.portee+' m</div>';
+    if(p.lat&&p.lng) h+='<button class="bgps" onclick="openGPS('+p.lat+','+p.lng+',\''+p.ref+'\')">&#x1F4CD; Voir sur Google Maps</button>';
+    h+='<button class="btn bgrn bsm" style="margin-top:10px;width:100%;" onclick="openResaModalFor(\''+p.ref+'\')">Reserver</button></div>';
+  }
+  document.getElementById('agrid').innerHTML=h;
+}
+function openGPS(lat,lng,name){
+  window.open('https://www.google.com/maps?q='+lat+','+lng+'&label='+encodeURIComponent(name),'_blank');
+}
+
+// CALENDAR
+// ── CALENDAR SELECTION STATE ──
+var selStart=null, selEnd=null, selActive=false;
+function buildCal(did,evs,interactive){
+  var el=document.getElementById(did);
+  var first=new Date(calY,calM,1),last=new Date(calY,calM+1,0);
+  var dow=(first.getDay()+6)%7,h='';
+  for(var i=0;i<dow;i++) h+='<div class="calday other"><div class="dn">'+new Date(calY,calM,1-dow+i).getDate()+'</div></div>';
+  for(var d=1;d<=last.getDate();d++){
+    var ev=evs[String(d)]||[];
+    var isToday=d===24;
+    var inRange=false,isStart=false,isEnd=false;
+    if(interactive && selStart && selEnd){
+      var ds=Math.min(selStart,selEnd),de=Math.max(selStart,selEnd);
+      inRange=(d>=ds&&d<=de);
+      isStart=(d===ds); isEnd=(d===de);
+    }
+    var cls='calday';
+    if(isToday) cls+=' today';
+    if(inRange) cls+=' cal-inrange';
+    if(isStart) cls+=' cal-start';
+    if(isEnd) cls+=' cal-end';
+    var clickFn=interactive?'onmousedown="calDown('+d+')" onmouseenter="calEnter('+d+')" onmouseup="calUp('+d+')"':'';
+    h+='<div class="'+cls+'" '+clickFn+'>';
+    h+='<div class="dn" style="'+(isToday?'color:#E8601C':'')+'">'+d+'</div>';
+    for(var j=0;j<ev.length;j++) h+='<div class="calev" style="background:'+ev[j].c+'33;color:'+ev[j].c+'">'+ev[j].t+'</div>';
+    h+='</div>';
+  }
+  el.innerHTML=h;
+}
+function buildHeads(id){
+  var h='';
+  for(var i=0;i<WDAYS.length;i++) h+='<div class="caldh">'+WDAYS[i]+'</div>';
+  document.getElementById(id).innerHTML=h;
+}
+function renderCal(){
+  document.getElementById('callbl').textContent=MONTHS[calM]+' '+calY;
+  buildHeads('cal-h');
+  buildCal('cal-d',AEV,true);
+  updateCalSelBar();
+}
+function renderUCal(){buildHeads('ucal-h');buildCal('ucal-d',UEV,false);}
+function prevM(){if(calM===0){calM=11;calY--;}else calM--;renderCal();}
+function nextM(){if(calM===11){calM=0;calY++;}else calM++;renderCal();}
+
+// Calendar drag-select
+function openWA(){document.getElementById('wa-modal').classList.add('open');document.getElementById('warep').style.display='none';}
+function closeWA(){document.getElementById('wa-modal').classList.remove('open');}
+function waRep(ok){
+  var el=document.getElementById('warep');el.style.display='block';
+  if(ok){el.style.cssText='display:block;margin-top:12px;padding:11px;border-radius:9px;font-size:13px;font-weight:700;text-align:center;background:rgba(46,204,113,0.12);border:1px solid rgba(46,204,113,0.3);color:#2ECC71;';el.textContent='Mission acceptee — Notification envoyee';notif('&#x2705; Mission acceptee !','rgba(46,204,113,0.4)');}
+  else{el.style.cssText='display:block;margin-top:12px;padding:11px;border-radius:9px;font-size:13px;font-weight:700;text-align:center;background:rgba(231,76,60,0.12);border:1px solid rgba(231,76,60,0.3);color:#E74C3C;';el.textContent='Mission refusee — Administrateur alerte';notif('&#x26A0; Mission refusee','rgba(231,76,60,0.4)');}
+}
+
+// ADD PUMP
+function openAddModal(){document.getElementById('add-modal').classList.add('open');}
+function closeAdd(){document.getElementById('add-modal').classList.remove('open');}
+function addPump(){
+  var ref=document.getElementById('pr').value.trim();
+  if(!ref){notif('&#x26A0; Saisissez une reference','rgba(231,76,60,0.4)');return;}
+  pumps.push({
+    id:Date.now(),ref:ref,
+    type:document.getElementById('pt').value,
+    debit:parseInt(document.getElementById('pd').value)||80,
+    portee:parseInt(document.getElementById('pp').value)||36,
+    lat:parseFloat(document.getElementById('plat').value)||null,
+    lng:parseFloat(document.getElementById('plng').value)||null,
+    ok:document.getElementById('pok').value==='1'
+  });
+  closeAdd();
+  ['pr','pd','pp','plat','plng'].forEach(function(id){document.getElementById(id).value='';});
+  renderPumps(document.getElementById('psearch').value);
+  renderAvail();
+  document.getElementById('st-dispo').textContent=pumps.filter(function(p){return p.ok;}).length;
+  notif('&#x2705; Pompe '+ref+' ajoutee !','rgba(46,204,113,0.4)');
+}
+
+// EXPORT EXCEL USER (Central Had Soualem)
+function openResaModalFor(ref){
+  openResaModal();
+  setTimeout(function(){
+    var sel=document.getElementById('r-pompe');
+    for(var i=0;i<sel.options.length;i++){
+      if(sel.options[i].value===ref){sel.selectedIndex=i;break;}
+    }
+  },50);
+}
+function closeResaModal(){
+  document.getElementById('resa-modal').classList.remove('open');
+  ['r-client','r-cond','r-vol','r-adr'].forEach(function(id){document.getElementById(id).value='';});
+  var note=document.getElementById('cal-date-note');
+  if(note) note.textContent='';
+}
+function openResaModalFor(ref){
+  openResaModal();
+  setTimeout(function(){
+    var sel=document.getElementById('r-pompe');
+    for(var i=0;i<sel.options.length;i++){
+      if(sel.options[i].value===ref){sel.selectedIndex=i;break;}
+    }
+  },50);
+}
+function addResa(){
+  var client=document.getElementById('r-client').value.trim();
+  var cond=document.getElementById('r-cond').value.trim();
+  var pompe=document.getElementById('r-pompe').value;
+  var date=document.getElementById('r-date').value;
+  var vol=document.getElementById('r-vol').value;
+  var heure=document.getElementById('r-heure').value;
+  var adr=document.getElementById('r-adr').value.trim();
+  var st=document.getElementById('r-st').value;
+  if(!client||!cond||!date||!vol){notif('&#x26A0; Remplissez tous les champs obligatoires','rgba(231,76,60,0.4)');return;}
+  // Format date for display
+  var d=new Date(date);
+  var months=['Jan','Fev','Mar','Avr','Mai','Jun','Jul','Aou','Sep','Oct','Nov','Dec'];
+  var dateDisplay=d.getDate()+' '+months[d.getMonth()]+' '+d.getFullYear();
+  var newId=String(RESA.length+1).padStart(3,'0');
+  RESA.unshift({id:newId,client:client,pompe:pompe,cond:cond,date:dateDisplay,vol:vol+' m3',st:st,heure:heure,adr:adr});
+  closeResaModal();
+  renderDash();
+  renderResa();
+  notif('&#x2705; Reservation #'+newId+' creee ! Message WA envoye a '+cond,'rgba(46,204,113,0.4)');
+}
+
+document.getElementById('resa-modal').addEventListener('click',function(e){if(e.target===this)closeResaModal();});
+
+// EXPORT EXCEL
+function renderUDash(){
+  var avail=pumps.filter(function(p){return p.ok;});
+  document.getElementById('u-dispo').textContent=avail.length;
+  // my reservations (show all for demo)
+  document.getElementById('u-resa').textContent=RESA.length;
+  // total volume
+  var vol=0;
+  for(var i=0;i<RESA.length;i++){vol+=parseInt(RESA[i].vol)||0;}
+  document.getElementById('u-vol').textContent=vol+' m3';
+  // confirmed
+  var conf=RESA.filter(function(r){return r.st==='Confirmee';}).length;
+  document.getElementById('u-conf').textContent=conf;
+  // pompes preview
+  var ph='';
+  for(var i=0;i<Math.min(3,avail.length);i++){
+    var p=avail[i];
+    ph+='<div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.05);">';
+    ph+='<span style="font-size:20px;">&#x1F69B;</span>';
+    ph+='<div style="flex:1;"><div style="font-size:13px;font-weight:700;">'+p.ref+'</div><div style="font-size:11px;color:#7A8BA0;">'+p.type+' &middot; '+p.portee+'m</div></div>';
+    ph+='<span style="width:8px;height:8px;border-radius:50%;background:#2ECC71;display:inline-block;box-shadow:0 0 5px #2ECC71;"></span>';
+    ph+='</div>';
+  }
+  var el=document.getElementById('u-pompes-preview');
+  if(el) el.innerHTML=ph;
+  // resa table
+  var rh='';
+  for(var i=0;i<Math.min(4,RESA.length);i++){
+    var r=RESA[i],s=sc(r.st);
+    rh+='<tr><td>'+r.pompe+'</td><td>'+r.date+'</td><td>'+r.vol+'</td>';
+    rh+='<td><span class="bdg" style="background:'+s.bg+';color:'+s.c+'">'+r.st+'</span></td></tr>';
+  }
+  var tb=document.getElementById('u-resa-tb');
+  if(tb) tb.innerHTML=rh;
+}
+function exportExcelUser(){
+  var BOM='﻿';
+  var rows=[];
+
+  // En-tête
+  rows.push(['BETON RESERVE — CENTRAL BETON HAD SOUALEM','','','']);
+  rows.push(['Export du: '+new Date().toLocaleDateString('fr-FR'),'','','']);
+  rows.push(['','','','']);
+
+  // Stats
+  rows.push(['STATISTIQUES GENERALES','','','']);
+  var avail=pumps.filter(function(p){return p.ok;});
+  rows.push(['Pompes disponibles', avail.length,'','']);
+  rows.push(['Reservations totales', RESA.length,'','']);
+  var conf=RESA.filter(function(r){return r.st==='Confirmee';}).length;
+  rows.push(['Reservations confirmees', conf,'','']);
+  var vol=0; for(var i=0;i<RESA.length;i++){vol+=parseInt(RESA[i].vol)||0;}
+  rows.push(['Volume total commande (m3)', vol,'','']);
+  rows.push(['','','','']);
+
+  // Réservations
+  rows.push(['MES RESERVATIONS — POMPE / DATE / VOLUME','','','']);
+  rows.push(['Nom de la Pompe','Date de Reservation','Volume (m3)','Statut']);
+  for(var i=0;i<RESA.length;i++){
+    var r=RESA[i];
+    rows.push([r.pompe, r.date, r.vol, r.st]);
+  }
+  rows.push(['','','','']);
+
+  // Pompes disponibles
+  rows.push(['POMPES DISPONIBLES','','','']);
+  rows.push(['Reference','Type','Debit (m3/h)','Portee (m)']);
+  for(var i=0;i<avail.length;i++){
+    var p=avail[i];
+    rows.push([p.ref, p.type, p.debit, p.portee]);
+  }
+
+  // Build CSV
+  var csv=BOM;
+  for(var i=0;i<rows.length;i++){
+    var cells=[];
+    for(var j=0;j<rows[i].length;j++){
+      var v=String(rows[i][j]).replace(/"/g,'""');
+      if(v.indexOf(',')>-1||v.indexOf('"')>-1) v='"'+v+'"';
+      cells.push(v);
+    }
+    csv+=cells.join(',')+'
+';
+  }
+
+  // Download
+  var blob=new Blob([csv],{type:'text/csv;charset=utf-8;'});
+  var url=URL.createObjectURL(blob);
+  var a=document.createElement('a');
+  a.href=url;
+  var d=new Date();
+  a.download='CentralHadSoualem_'+d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')+'.csv';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  notif('&#x1F4E5; Export Excel téléchargé !','rgba(29,111,66,0.6)');
+}
+
+// CLOSE MODALS ON OVERLAY
+document.getElementById('wa-modal').addEventListener('click',function(e){if(e.target===this)closeWA();});
+document.getElementById('add-modal').addEventListener('click',function(e){if(e.target===this)closeAdd();});
+
+// RESERVATIONS
+function exportExcelUser(){
+  var BOM='﻿';
+  var rows=[];
+
+  // En-tête
+  rows.push(['BETON RESERVE — CENTRAL BETON HAD SOUALEM','','','']);
+  rows.push(['Export du: '+new Date().toLocaleDateString('fr-FR'),'','','']);
+  rows.push(['','','','']);
+
+  // Stats
+  rows.push(['STATISTIQUES GENERALES','','','']);
+  var avail=pumps.filter(function(p){return p.ok;});
+  rows.push(['Pompes disponibles', avail.length,'','']);
+  rows.push(['Reservations totales', RESA.length,'','']);
+  var conf=RESA.filter(function(r){return r.st==='Confirmee';}).length;
+  rows.push(['Reservations confirmees', conf,'','']);
+  var vol=0; for(var i=0;i<RESA.length;i++){vol+=parseInt(RESA[i].vol)||0;}
+  rows.push(['Volume total commande (m3)', vol,'','']);
+  rows.push(['','','','']);
+
+  // Réservations
+  rows.push(['MES RESERVATIONS — POMPE / DATE / VOLUME','','','']);
+  rows.push(['Nom de la Pompe','Date de Reservation','Volume (m3)','Statut']);
+  for(var i=0;i<RESA.length;i++){
+    var r=RESA[i];
+    rows.push([r.pompe, r.date, r.vol, r.st]);
+  }
+  rows.push(['','','','']);
+
+  // Pompes disponibles
+  rows.push(['POMPES DISPONIBLES','','','']);
+  rows.push(['Reference','Type','Debit (m3/h)','Portee (m)']);
+  for(var i=0;i<avail.length;i++){
+    var p=avail[i];
+    rows.push([p.ref, p.type, p.debit, p.portee]);
+  }
+
+  // Build CSV
+  var csv=BOM;
+  for(var i=0;i<rows.length;i++){
+    var cells=[];
+    for(var j=0;j<rows[i].length;j++){
+      var v=String(rows[i][j]).replace(/"/g,'""');
+      if(v.indexOf(',')>-1||v.indexOf('"')>-1) v='"'+v+'"';
+      cells.push(v);
+    }
+    csv+=cells.join(',')+'
+';
+  }
+
+  // Download
+  var blob=new Blob([csv],{type:'text/csv;charset=utf-8;'});
+  var url=URL.createObjectURL(blob);
+  var a=document.createElement('a');
+  a.href=url;
+  var d=new Date();
+  a.download='CentralHadSoualem_'+d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')+'.csv';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  notif('&#x1F4E5; Export Excel téléchargé !','rgba(29,111,66,0.6)');
+}
+
+// CLOSE MODALS ON OVERLAY
+document.getElementById('wa-modal').addEventListener('click',function(e){if(e.target===this)closeWA();});
+document.getElementById('add-modal').addEventListener('click',function(e){if(e.target===this)closeAdd();});
+
+// RESERVATIONS
+function goPage(id){
+  var pgs=document.querySelectorAll('.pg');
+  for(var i=0;i<pgs.length;i++) pgs[i].className='pg';
+  var el=document.getElementById('pg-'+id);
+  if(el) el.className='pg act';
+  var ns=document.querySelectorAll('.nitem');
+  for(var i=0;i<ns.length;i++) ns[i].className='nitem';
+  for(var i=0;i<ns.length;i++){
+    var oc=ns[i].getAttribute('onclick');
+    if(oc&&oc.indexOf("'"+id+"'")>-1) ns[i].className='nitem act';
+  }
+}
+
+// RENDER ALL
+function notif(msg,border){
+  var n=document.getElementById('notif');
+  n.innerHTML=msg;n.style.borderColor=border;n.classList.add('show');
+  if(ntTimer)clearTimeout(ntTimer);
+  ntTimer=setTimeout(function(){n.classList.remove('show');},3000);
+}
+</script>
+</body>
+</html>
+function calDown(d){ selStart=d; selEnd=d; selActive=true; renderCal(); }
+function calEnter(d){ if(selActive){selEnd=d; renderCal();} }
+function calUp(d){
+  selEnd=d; selActive=false;
+  if(selStart===selEnd){ selStart=null; selEnd=null; renderCal(); return; }
+  renderCal();
+  openCalResaModal();
+}
+document.addEventListener('mouseup',function(){selActive=false;});
+function clearCalSel(){selStart=null;selEnd=null;renderCal();}
+function openCalResaModal(){
+  if(!selStart||!selEnd) return;
+  var ds=Math.min(selStart,selEnd),de=Math.max(selStart,selEnd);
+  // Pre-fill dates in reservation modal
+  var pad=function(n){return String(n).padStart(2,'0');};
+  var dateStr=calY+'-'+pad(calM+1)+'-'+pad(ds);
+  openResaModal();
+  setTimeout(function(){
+    document.getElementById('r-date').value=dateStr;
+    // Add end date note
+    var note=document.getElementById('cal-date-note');
+    if(note) note.textContent='Du '+ds+' au '+de+' '+MONTHS[calM]+' '+calY;
+  },60);
+}
+
+// WHATSAPP
+function updateCalSelBar(){
+  var bar=document.getElementById('cal-sel-bar');
+  if(!bar) return;
+  if(selStart && selEnd && selStart!==selEnd){
+    var ds=Math.min(selStart,selEnd),de=Math.max(selStart,selEnd);
+    var nDays=de-ds+1;
+    bar.style.display='flex';
+    document.getElementById('cal-sel-info').textContent=
+      'Sélection: '+ds+' → '+de+' '+MONTHS[calM]+' ('+nDays+' jour'+(nDays>1?'s':'')+')';
+  } else {
+    bar.style.display='none';
+  }
+}
+
+document.getElementById('wa-modal').addEventListener('click',function(e){if(e.target===this)closeWA();});
+document.getElementById('add-modal').addEventListener('click',function(e){if(e.target===this)closeAdd();});
+
+// RESERVATIONS
+function openResaModalFor(ref){
+  openResaModal();
+  setTimeout(function(){
+    var sel=document.getElementById('r-pompe');
+    for(var i=0;i<sel.options.length;i++){
+      if(sel.options[i].value===ref){sel.selectedIndex=i;break;}
+    }
+  },50);
+}
+function openResaModal(){
+  // populate pompes select
+  var sel=document.getElementById('r-pompe');
+  sel.innerHTML='';
+  for(var i=0;i<pumps.length;i++){
+    var opt=document.createElement('option');
+    opt.value=pumps[i].ref;
+    opt.textContent=pumps[i].ref+(pumps[i].ok?' (Disponible)':' (En service)');
+    sel.appendChild(opt);
+  }
+  // set today as default date
+  var today=new Date();
+  var dd=String(today.getDate()).padStart(2,'0');
+  var mm=String(today.getMonth()+1).padStart(2,'0');
+  document.getElementById('r-date').value=today.getFullYear()+'-'+mm+'-'+dd;
+  document.getElementById('resa-modal').classList.add('open');
+}
+function closeResaModal(){
+  document.getElementById('resa-modal').classList.remove('open');
+  ['r-client','r-cond','r-vol','r-adr'].forEach(function(id){document.getElementById(id).value='';});
+  var note=document.getElementById('cal-date-note');
+  if(note) note.textContent='';
+}
+function addResa(){
+  var client=document.getElementById('r-client').value.trim();
+  var cond=document.getElementById('r-cond').value.trim();
+  var pompe=document.getElementById('r-pompe').value;
+  var date=document.getElementById('r-date').value;
+  var vol=document.getElementById('r-vol').value;
+  var heure=document.getElementById('r-heure').value;
+  var adr=document.getElementById('r-adr').value.trim();
+  var st=document.getElementById('r-st').value;
+  if(!client||!cond||!date||!vol){notif('&#x26A0; Remplissez tous les champs obligatoires','rgba(231,76,60,0.4)');return;}
+  // Format date for display
+  var d=new Date(date);
+  var months=['Jan','Fev','Mar','Avr','Mai','Jun','Jul','Aou','Sep','Oct','Nov','Dec'];
+  var dateDisplay=d.getDate()+' '+months[d.getMonth()]+' '+d.getFullYear();
+  var newId=String(RESA.length+1).padStart(3,'0');
+  RESA.unshift({id:newId,client:client,pompe:pompe,cond:cond,date:dateDisplay,vol:vol+' m3',st:st,heure:heure,adr:adr});
+  closeResaModal();
+  renderDash();
+  renderResa();
+  notif('&#x2705; Reservation #'+newId+' creee ! Message WA envoye a '+cond,'rgba(46,204,113,0.4)');
+}
+
+document.getElementById('resa-modal').addEventListener('click',function(e){if(e.target===this)closeResaModal();});
+
+// EXPORT EXCEL
+function exportExcel(){
+  // Build CSV content with BOM for Excel UTF-8
+  var BOM = '﻿';
+
+  // Sheet 1: Stats
+  var stats = [];
+  stats.push(['BETON RESERVE - Tableau de Bord','','']);
+  stats.push(['Date export', new Date().toLocaleDateString('fr-FR'), '']);
+  stats.push(['','','']);
+  stats.push(['STATISTIQUES GENERALES','','']);
+  stats.push(['Pompes disponibles', pumps.filter(function(p){return p.ok;}).length, '']);
+  stats.push(['Reservations totales', RESA.length, '']);
+  var conf=RESA.filter(function(r){return r.st==='Confirmee';}).length;
+  var att=RESA.filter(function(r){return r.st==='En attente';}).length;
+  var plan=RESA.filter(function(r){return r.st==='Planifiee';}).length;
+  var ann=RESA.filter(function(r){return r.st==='Annulee';}).length;
+  stats.push(['Reservations confirmees', conf, '']);
+  stats.push(['Reservations en attente', att, '']);
+  stats.push(['Reservations planifiees', plan, '']);
+  stats.push(['Reservations annulees', ann, '']);
+  var vol=0; for(var i=0;i<RESA.length;i++){vol+=parseInt(RESA[i].vol)||0;}
+  stats.push(['Volume total commande (m3)', vol, '']);
+  stats.push(['','','']);
+
+  // Sheet 1 continued: Reservations
+  stats.push(['LISTE DES RESERVATIONS','','','']);
+  stats.push(['Nom de la Pompe','Date de Reservation','Volume (m3)','Statut']);
+  for(var i=0;i<RESA.length;i++){
+    var r=RESA[i];
+    stats.push([r.pompe, r.date, r.vol, r.st]);
+  }
+  stats.push(['','','','','','','']);
+
+  // Catalogue pompes
+  stats.push(['CATALOGUE DES POMPES','','','','','']);
+  stats.push(['ID','Reference','Type','Debit (m3/h)','Portee (m)','Disponibilite','Latitude','Longitude']);
+  for(var i=0;i<pumps.length;i++){
+    var p=pumps[i];
+    stats.push([p.id, p.ref, p.type, p.debit, p.portee, p.ok?'Disponible':'En service', p.lat||'', p.lng||'']);
+  }
+
+  // Convert to CSV
+  var csv = BOM;
+  for(var i=0;i<stats.length;i++){
+    var row=stats[i];
+    var cells=[];
+    for(var j=0;j<row.length;j++){
+      var val=String(row[j]).replace(/"/g,'""');
+      if(val.indexOf(',')>-1||val.indexOf('"')>-1||val.indexOf('\n')>-1) val='"'+val+'"';
+      cells.push(val);
+    }
+    csv+=cells.join(',')+('\n');
+  }
+
+  // Download
+  var blob=new Blob([csv],{type:'text/csv;charset=utf-8;'});
+  var url=URL.createObjectURL(blob);
+  var a=document.createElement('a');
+  a.href=url;
+  var d=new Date();
+  var fname='BétonReservé_Dashboard_'+d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')+'.csv';
+  a.download=fname;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  notif('&#x1F4E5; Export Excel téléchargé !','rgba(29,111,66,0.6)');
+}
+
+// NOTIF
+
+var ntTimer=null;
+function notif(msg,border){
+  var n=document.getElementById('notif');
+  n.innerHTML=msg;n.style.borderColor=border;n.classList.add('show');
+  if(ntTimer)clearTimeout(ntTimer);
+  ntTimer=setTimeout(function(){n.classList.remove('show');},3000);
+}
+
+document.getElementById('wa-modal').addEventListener('click',function(e){if(e.target===this)closeWA();});
+document.getElementById('add-modal').addEventListener('click',function(e){if(e.target===this)closeAdd();});
+document.getElementById('resa-modal').addEventListener('click',function(e){if(e.target===this)closeResaModal();});
+document.addEventListener('mouseup',function(){selActive=false;});
+</script>
+</body>
+</html>
